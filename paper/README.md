@@ -8,7 +8,6 @@ I. Araya, E. Pérez, V. Reyes,
   Optimization* (`sn-jnl.cls` and `sn-mathphys-num.bst`, version 3.1 of December 2024, included).
 - `fig_*.dat`: data of Figure 2 (time per pass of SC over the bare simplex against the
   size of the relaxation), written by `../experiments/fig_peso_emu.py`.
-- `kindle.sh`: builds `main-kindle.pdf`, a version for a 10.8 x 14.4 cm screen.
 
 The scripts that produce every table, with the processed results, are in `../experiments`.
 The research code and the raw results are archived at Zenodo
