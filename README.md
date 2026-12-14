@@ -36,13 +36,10 @@ This is the configuration called *SC* (rung R4) in the paper
 *A self-certifying simplex for polytope-hull contraction in interval branch and bound*
 (I. Araya, E. Pérez, V. Reyes), whose source and current PDF are in
 [`paper/`](paper) ([PDF](https://github.com/rilianx/ibex-sc/raw/main/paper/main.pdf)).
-The research code it was extracted from, and
-everything needed to reproduce the experiments of the paper, are in the
-branch [`dfb-sc-paper`](https://github.com/rilianx/ibex-lib/tree/dfb-sc-paper)
-of `rilianx/ibex-lib` (`examples/dfb`, `results/escalera_2026-11-06`), archived
-at Zenodo: <https://doi.org/10.5281/zenodo.24284785> (the archive holds the
-version of the paper before its revision, tag `sc-paper-v1`; code and data
-are the same; the revision adds only two analysis scripts).
+The tables of the paper are recomputed from the processed results in
+[`experiments/`](experiments). The research code it was extracted from, the raw
+results and the scripts that ran the experiments are archived at Zenodo:
+<https://doi.org/10.5281/zenodo.24284785>.
 
 ## Files
 
@@ -57,6 +54,7 @@ are the same; the revision adds only two analysis scripts).
 | `casos/` | regression cases (multipliers that were not finite) |
 | `affine/`, `parse_args.h` | third-party code used only by the drivers |
 | `paper/` | the paper: source, current PDF and the data of its figure |
+| `experiments/` | processed results of the experiments and the scripts that produce every table of the paper |
 
 The contractor uses only the Ibex core and the SoPlex headers. It has no
 global or static mutable state and reads no environment variables.
@@ -132,7 +130,7 @@ solutions (`sc_solve`) or the enclosure of the optimum (`sc_opt`). With Ibex
 2.8.9, `Bellido` gives 8 solutions and `ex2_1_9` the optimum −0.375.
 
 `make -f Makefile.inplace IBEX=<path>` builds instead against an Ibex source
-tree built in place, such as that of the repository of the paper (see below);
+tree built in place, such as the fork of Ibex in the Zenodo archive of the paper;
 there `sc_solve` bisects with LSmear, as in the paper.
 
 To use `CtcSC` in your own program, compile the three files
@@ -154,7 +152,7 @@ Third-party files bundled for the drivers only:
 - `parse_args.h` is the argument parser of Ibex (`src/bin`, MIT license).
 
 The drivers use the same strategies as `examples/dfb/ibexsolve_dfb --lr=dfbhull`
-and `examples/dfb/ibexopt --lr=dfbhull` of the paper:
+and `examples/dfb/ibexopt --lr=dfbhull` of the research code (Zenodo archive):
 
 - `sc_solve`: HC4, ACID and interval Newton, then `FixPoint(CtcSC ; HC4)` and
   LSmear. Ibex 2.8 and develop have no LSmear for a plain system, so with
@@ -170,7 +168,7 @@ Built against Ibex develop (commit 0a0f9796d), `sc_opt` gives the same tree as
 the in-place build (ex2_1_9: same cells, passes, LPs and pivots); `sc_solve`
 differs only by the bisector (see above).
 
-The comparison is with the binaries of `examples/dfb` in the repository of the paper, in their SC
+The comparison is with the binaries of `examples/dfb` in the Zenodo archive, in their SC
 configuration (rung R4 of the paper, labeled `R3` in `results/escalera_2026-11-06/escf.sh` there), with
 60 s runs and seeds 1 and 2.
 
