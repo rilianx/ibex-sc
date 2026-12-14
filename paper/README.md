@@ -4,7 +4,8 @@ I. Araya, E. Pérez, V. Reyes,
 *A self-certifying simplex for polytope-hull contraction in interval branch and bound*.
 
 - `main.pdf`: current version ([direct link](https://github.com/rilianx/ibex-sc/raw/main/paper/main.pdf)).
-- `main.tex`, `refs.bib`: source.
+- `main.tex`, `refs.bib`: source, in the Springer Nature template for the *Journal of Global
+  Optimization* (`sn-jnl.cls` and `sn-mathphys-num.bst`, version 3.1 of December 2024, included).
 - `fig_*.dat`: data of Figure 2 (time per pass of SC over the bare simplex against the
   size of the relaxation), written by `results/escalera_2026-11-06/fig_peso_emu.py` in
   the branch [`dfb-sc-paper`](https://github.com/rilianx/ibex-lib/tree/dfb-sc-paper) of

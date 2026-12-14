@@ -1,18 +1,15 @@
-\documentclass[11pt]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm}
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}% Springer Nature template (Journal of Global Optimization)
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{amsthm}
 \usepackage{booktabs}
 \usepackage{algorithm}
 \usepackage[noend]{algpseudocode}
-\usepackage[margin=2.6cm]{geometry}
 \usepackage{xcolor}
 \usepackage{pgfplots}
 \usepgfplotslibrary{groupplots}
 \pgfplotsset{compat=1.16}
 \definecolor{serieA}{HTML}{2A78D6}
 \definecolor{serieB}{HTML}{EB6834}
-\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 
 % Notas de trabajo: se apagan cambiando \todo por un comando vacio.
 % (sin color: un TODO en color partido entre paginas tine los flotantes)
@@ -28,58 +25,54 @@
 \newcommand{\wid}{\operatorname{wid}}
 \newcommand{\magn}{\operatorname{mag}}
 
+\theoremstyle{thmstyleone}
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
 \newtheorem{corollary}{Corollary}
-\theoremstyle{definition}
+\theoremstyle{thmstylethree}
 \newtheorem{definition}{Definition}
-\theoremstyle{remark}
+\theoremstyle{thmstyletwo}
 \newtheorem{remark}{Remark}
+\raggedbottom
 \usetikzlibrary{positioning,arrows.meta}
 
-\title{A self-certifying simplex for polytope-hull contraction\\ in interval branch and bound}
-\author{Ignacio Araya\\
-\small Escuela de Ingenier\'ia Inform\'atica, Pontificia Universidad Cat\'olica de Valpara\'iso, Chile
-\and Eduardo P\'erez\\
-\small Escuela de Ingenier\'ia Inform\'atica, Pontificia Universidad Cat\'olica de Valpara\'iso, Chile
-\and Victor Reyes\\
-\small Escuela de Inform\'atica y Telecomunicaciones, Universidad Diego Portales, Chile}
-\date{}
-
 \begin{document}
-\maketitle
 
-% =====================================================================
-\begin{abstract}
-Interval branch-and-bound solvers compute rigorous enclosures of the solutions
-of nonlinear systems and of global optima. Their polytope-hull contractor
-bounds the variables of each node over a linear relaxation by solving up to
-$2n$ small linear programs (LPs) that share their constraints and differ in
-the objective and in the bounds already contracted. The results are made
-rigorous a posteriori: the Neumaier--Shcherbina procedure turns whatever
-multipliers a floating-point LP solver returns into a valid bound. The
-difficulty is therefore not to solve hard LPs but to solve very many small,
-closely related ones, and a general-purpose solver, even when it reuses its
-basis between calls, repeats for every LP work that such a sequence does not
-need: it prepares the problem anew, refactorizes the basis and verifies the
-solution. We present a self-certifying simplex (SC), a bounded-variable
-simplex designed for the sequence of bound problems of a node. It keeps one
-basis and its factorization from one LP to the next, restores dual
-feasibility by moving nonbasic variables to their bounds instead of searching
-for a feasible starting basis, and returns the basis where it stops without
-verifying it, since every basis yields a valid bound. An incremental
-comparison of configurations inside one interval solver, from a
-general-purpose LP solver, SoPlex, used as a black box (the baseline) to SC,
-separates the gain of a careful integration of that solver from that of the
-dedicated simplex. On recorded passes of the contractor (a pass is
-the sequence of LPs of one call), with relaxations of up to 30 rows, a pass of SC takes 0.39--0.42
-times the time of the baseline and 0.75--0.80 times that of the simplex engine
-of the general-purpose solver called directly, with comparable contraction; inside the search, the
-optimizer takes 0.77--0.79 times the CPU time of the baseline. On relaxations
-with more rows than variables SC is slower than that engine, which then
-represents the basis by rows, and choosing the engine per node by the size of the
-relaxation avoids that loss.
-\end{abstract}
+\title[A self-certifying simplex for polytope-hull contraction]{A self-certifying simplex for polytope-hull contraction in interval branch and bound}
+
+\author*[1]{\fnm{Ignacio} \sur{Araya}}\email{\todo{email}}
+\author[1]{\fnm{Eduardo} \sur{P\'erez}}
+\author[2]{\fnm{Victor} \sur{Reyes}}
+
+\affil*[1]{\orgdiv{Escuela de Ingenier\'ia Inform\'atica}, \orgname{Pontificia Universidad Cat\'olica de Valpara\'iso}, \orgaddress{\city{Valpara\'iso}, \country{Chile}}}
+\affil[2]{\orgdiv{Escuela de Inform\'atica y Telecomunicaciones}, \orgname{Universidad Diego Portales}, \orgaddress{\city{Santiago}, \country{Chile}}}
+
+\abstract{Linear relaxations are central to rigorous global solvers: in interval
+branch and bound, the polytope-hull contractor bounds the variables of each
+node by solving up to $2n$ small linear programs (LPs) over the same
+constraints, and the Neumaier--Shcherbina procedure turns the multipliers of
+a floating-point solver into valid bounds. Solving these many small, related
+LPs is a significant part of the cost of a search, yet a general-purpose LP
+solver, even warm-started, repeats for every LP work that such a sequence
+does not need. We present a self-certifying simplex (SC) designed for the
+bound problems of a node. Because every basis yields a valid bound, SC keeps
+one basis and its factorization across the LPs, restores dual feasibility by
+relocating nonbasic variables instead of running a phase~1, and returns the
+basis where it stops without verifying it; with the dual method its
+certified bound never decreases, so an LP stopped at its iteration limit
+still contracts. In an incremental comparison inside one interval solver, on
+relaxations of up to 30 rows a pass of SC takes 0.39--0.42 times the time of
+SoPlex used as a black box, and 0.75--0.80 times that of its simplex engine
+called directly, with comparable contraction; the optimizer then takes
+0.77--0.79 times the CPU time. On larger relaxations, where SoPlex represents
+the basis by rows, SC is slower, and choosing the engine per node by the size
+of the relaxation avoids that loss.}
+
+\keywords{Interval branch and bound, Polytope hull, Linear relaxation, Simplex method, Rigorous bounds, Neumaier--Shcherbina bound}
+
+\pacs[MSC Classification]{90C26, 65G40, 90C05, 65K05}
+
+\maketitle
 
 % =====================================================================
 \section{Introduction}\label{sec:intro}
@@ -96,7 +89,11 @@ arithmetic~\cite{ninin2015affine,araya2025hybridizing}, and each variable is
 minimized and maximized over the resulting polytope. This is the
 \emph{polytope-hull} contractor, the linear part of the X-Newton contractor
 that we introduced in~\cite{araya2012xnewton}; we later combined the affine and Taylor-based
-relaxations~\cite{araya2025hybridizing}.
+relaxations~\cite{araya2025hybridizing}. Bounding variables over linear
+relaxations is not specific to interval methods: spatial branch-and-bound
+solvers do it in their optimization-based bound
+tightening~\cite{ryoo1996branch,belotti2009branching,gleixner2017three}, so the
+cost of solving many small, related LPs concerns global solvers in general.
 
 Each call solves up to $2n$ linear programs over the same polytope, a
 sequence that we call a \emph{pass}, and the
@@ -491,7 +488,7 @@ per pass.
 \begin{algorithm}[t]
 \caption{One pass over the bounds of a node. \textsc{Solve} is the LP engine,
 SC (Algorithm~\ref{alg:sc}) or an external solver.}\label{alg:pass}
-\begin{algorithmic}[1]
+\small\begin{algorithmic}[1]
 \Require relaxation $\Abar z=0$ of the node~\eqref{eq:homog}, twin rows merged;
   box $\iv{z}=\iv{x}\times\iv{s}$
 \Ensure the box $\iv{z}$ contracted, or $\emptyset$ if the node has no solution
@@ -655,7 +652,7 @@ external solver (1.3--3.1\,$\mu$s per LP on three optimization problems).
 \begin{algorithm}[!tp]
 \caption{\textsc{Solve} in SC: one LP of the pass. Comments marked $\star$
 point to work that a general-purpose solver does differently.}\label{alg:sc}
-\begin{algorithmic}[1]
+\small\begin{algorithmic}[1]
 \Require relaxation $\Abar z=0$, loaded once per node; bound $(k,\sigma)$, with
   cost $c=e_k$ to minimize and $c=-e_k$ to maximize; current box $\iv{z}$; warm
   start, primal or dual (Section~\ref{sec:warm}); except in the first LP of the
@@ -668,7 +665,7 @@ point to work that a general-purpose solver does differently.}\label{alg:sc}
     \Comment{Prop.~\ref{prop:start}}\label{as:slack}
 \Else
   \State keep $B$ and its LU factors from the previous LP
-    \Comment{$\star$ no rebuild of the LP and its vectors}\label{as:keep}
+    \Comment{$\star$ no rebuild}\label{as:keep}
 \EndIf
 \State $\lambda\gets B^{-T}c_B$;\ \ $d\gets c-\Abar^T\lambda$
   \Comment{multipliers and reduced costs for $c$}\label{as:lam}
@@ -683,22 +680,21 @@ point to work that a general-purpose solver does differently.}\label{alg:sc}
   \EndIf
   \If{some basic variable violates its bounds}
     \Comment{dual step}\label{as:dual}
-    \State $r\gets$ the basic variable with the largest violation;
-      $\delta\gets x_{B_r}$ minus the bound it violates
+    \State $r\gets$ the most violating basic variable; $\delta\gets x_{B_r}$ minus that bound
     \State $\rho_r\gets B^{-T}e_r$;\ \ $\alpha_r^T\gets\rho_r^T\Abar$
     \State $q\gets$ ratio test on $d_j/\alpha_{rj}$ with Harris' rule
     \If{no $q$ exists} \Return $\lambda\gets\rho_r$
       \Comment{Farkas ray}\label{as:ray}
     \EndIf
     \State $\alpha_q\gets B^{-1}\Abar_{:q}$;\ \ $\theta_p\gets\delta/\alpha_{rq}$\label{as:dualend}
-  \ElsIf{primal warm start \textbf{and} some nonbasic $d_j$ has the wrong sign}
+  \ElsIf{primal warm start \textbf{and} some $d_j$ has the wrong sign}
     \Comment{primal step}\label{as:primal}
-    \State $q\gets$ such a $z_j$ with the largest $|d_j|$ (Dantzig; devex weights with \texttt{compo});
+    \State $q\gets$ such a $z_j$ with the largest $|d_j|$ (Dantzig; devex with \texttt{compo});
       $\alpha_q\gets B^{-1}\Abar_{:q}$
     \State $\theta_p\gets$ the largest step of $z_q$, of the sign of $-d_q$, that keeps
       $x_B$ within bounds
     \State $r\gets$ the basic variable that reaches its bound at $\theta_p$
-      \Comment{stable entries of $\alpha_q$ only}
+      \Comment{stable pivots only}
     \If{$z_q$ reaches its other bound first}
       \State $x_B\gets x_B-(u_q-l_q)\,\mathrm{sign}(-d_q)\,\alpha_q$; move $z_q$ to that bound
       \State \textbf{go to} the next iteration \Comment{bound flip, no pivot}
@@ -1363,10 +1359,16 @@ which the solver is designed around a certificate checked by its caller, may
 apply wherever many related LPs are certified a posteriori, as in
 optimization-based bound tightening with safe bounds.
 
-\section*{Funding}
+\section*{Declarations}
+
+\bmhead{Funding}
 This work was supported by Fondecyt project 1260159.
 
-\section*{Code and data availability}
+\bmhead{Ethics approval and consent to participate} Not applicable.
+
+\bmhead{Consent for publication} Not applicable.
+
+\bmhead{Data, materials and code availability}
 The code and data used in the experiments are archived at Zenodo
 (\url{https://doi.org/10.5281/zenodo.24284785}); they are the branch
 \texttt{dfb-sc-paper} of \url{https://github.com/rilianx/ibex-lib}. SC and the
@@ -1380,15 +1382,15 @@ and in the same archive; that repository also holds the source of this paper. Th
 every configuration was submitted upstream
 (\url{https://github.com/ibex-team/ibex-lib/pull/579}).
 
-\section*{Competing interests}
+\bmhead{Competing interests}
 The authors have no competing interests to declare.
 
-\section*{Author contributions}
+\bmhead{Author contributions}
 Ignacio Araya: investigation, methodology, validation, writing (original draft
 and final version). Eduardo P\'erez: methodology, software, investigation
 (experiments). Victor Reyes: writing (review and editing).
 
-\section*{Use of generative AI}
+\bmhead{Use of generative AI}
 The authors used Claude (Anthropic), through the Claude Code assistant, to
 help implement the contractor and the simplex, to write the scripts that run
 and analyze the experiments, and to draft and edit the text. The authors
@@ -1396,7 +1398,6 @@ directed the work, checked the code, the results and the text, and take full
 responsibility for the content of the paper.
 
 % =====================================================================
-\bibliographystyle{plain}
 \bibliography{refs}
 
 \end{document}
