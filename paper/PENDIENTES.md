@@ -6,22 +6,18 @@ Estado: el paper está en la plantilla de Springer (`main.tex`, 27 páginas) y l
 - Lectura completa del PDF.
 - Páginas de Yamamura y Tanaka (BIT 42(1):214--230, 2002) y de Ninin (LNCS 9582:555--559, 2016).
 - Sin revisores sugeridos; sin versión Kindle.
+- Zenodo: versión 2 publicada, DOI 10.5281/zenodo.25206450 (citado en el paper y los README).
 - Decisiones: se mantiene el nombre «self-certifying»; las cifras de «What did not pay» quedan con la advertencia; no se corre el experimento de control del sesgo del banco; la declaración de uso de IA queda como está.
 
 ## Necesario
-1. **Nueva versión en Zenodo** (sobre el DOI 10.5281/zenodo.24284785). Debe incluir:
-   - un tag de este repositorio (`rilianx/ibex-sc`), con el paper, `experiments/` y el plugin;
-   - el fork de investigación (rama `dfb-sc-paper` de `rilianx/ibex-lib`), como en la versión anterior.
-
-   Después, actualizar el DOI si cambia en `main.tex` (sección *Data, materials and code availability*), `README.md`, `paper/README.md`, `experiments/README.md` y la carta.
-3. **Datos del envío en Editorial Manager:**
+1. **Datos del envío en Editorial Manager:**
    - ORCID de los tres autores;
    - financiamiento (Fondecyt 1260159);
    - copiar el abstract en texto plano;
    - palabras clave;
    - códigos MSC (90C26, 65G40, 90C05, 65K05).
-4. **Subir las fuentes:** `main.tex`, `refs.bib`, `sn-jnl.cls`, `sn-mathphys-num.bst`, `fig_*.dat` (la figura 2 se genera con pgfplots desde esos archivos) y el PDF.
+2. **Subir las fuentes:** `main.tex`, `refs.bib`, `sn-jnl.cls`, `sn-mathphys-num.bst`, `fig_*.dat` (la figura 2 se genera con pgfplots desde esos archivos) y el PDF.
 
 ## Menores
-6. Borrar en GitHub las ramas ya fusionadas de este repositorio: `claude/paper-title-header-*` y `claude/readme-paper-revision-*`.
-7. PR de la corrección a Ibex (ibex-team/ibex-lib#579): revisado el 2026-12-14, sigue abierto y sin fusionar (el paper lo cita como «submitted upstream», lo que es correcto). Se mantiene abierto.
+3. Borrar en GitHub las ramas ya fusionadas de este repositorio: `claude/paper-title-header-*` y `claude/readme-paper-revision-*`.
+4. PR de la corrección a Ibex (ibex-team/ibex-lib#579): revisado el 2026-12-14, sigue abierto y sin fusionar (el paper lo cita como «submitted upstream», lo que es correcto). Se mantiene abierto.

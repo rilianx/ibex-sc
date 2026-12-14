@@ -37,6 +37,6 @@ Ibex 2.8.9 that also holds the other configurations of the comparison (SoPlex th
 LP interface of Ibex, tuned SoPlex, its simplex engine called directly, and adapters to
 SoPlex 8.1, HiGHS and Gurobi). That code, the raw outputs of every run, the banks of
 recorded passes and the scripts that launched the runs are archived at Zenodo:
-<https://doi.org/10.5281/zenodo.24284785> (`REPRODUCE.md` there gives the steps). The
+<https://doi.org/10.5281/zenodo.25206450> (`REPRODUCE.md` there gives the steps). The
 contractor described in the paper is also available standalone in this repository
 (`../ibex_CtcSC.*`); it gives the same search trees as the research code (see `../README.md`).

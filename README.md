@@ -39,7 +39,7 @@ This is the configuration called *SC* (rung R4) in the paper
 The tables of the paper are recomputed from the processed results in
 [`experiments/`](experiments). The research code it was extracted from, the raw
 results and the scripts that ran the experiments are archived at Zenodo:
-<https://doi.org/10.5281/zenodo.24284785>.
+<https://doi.org/10.5281/zenodo.25206450>.
 
 ## Files
 

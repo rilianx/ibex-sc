@@ -11,7 +11,7 @@ I. Araya, E. Pérez, V. Reyes,
 
 The scripts that produce every table, with the processed results, are in `../experiments`.
 The research code and the raw results are archived at Zenodo
-(<https://doi.org/10.5281/zenodo.24284785>), with the version of the paper before its revision.
+(<https://doi.org/10.5281/zenodo.25206450>, version 2, which also holds this repository as submitted).
 
 Build (TeX Live with `pgfplots` and `algorithmicx`):
 
