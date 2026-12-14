@@ -1,0 +1,70 @@
+\documentclass[11pt]{letter}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+
+\signature{Ignacio Araya\\
+Escuela de Ingenier\'ia Inform\'atica\\
+Pontificia Universidad Cat\'olica de Valpara\'iso, Chile\\
+\texttt{ignacio.araya@pucv.cl}}
+
+\address{Escuela de Ingenier\'ia Inform\'atica\\
+Pontificia Universidad Cat\'olica de Valpara\'iso\\
+Valpara\'iso, Chile}
+
+\begin{document}
+\begin{letter}{The Editor-in-Chief\\
+Journal of Global Optimization}
+
+\opening{Dear Editor,}
+
+We submit the manuscript \emph{``A self-certifying simplex for polytope-hull
+contraction in interval branch and bound''}, by Ignacio Araya, Eduardo P\'erez
+and Victor Reyes, for consideration for publication in the \emph{Journal of
+Global Optimization}.
+
+Linear relaxations are central to rigorous global solvers. In interval branch
+and bound, the polytope-hull contractor bounds every variable of a node by
+solving up to $2n$ small linear programs over the same constraints, and the
+Neumaier--Shcherbina procedure makes their floating-point results rigorous.
+Solving these many small, closely related LPs is a significant part of the cost
+of a search, and the same kind of computation underlies optimization-based
+bound tightening in spatial branch and bound.
+
+The manuscript observes that the a posteriori certificate changes what is
+required of the LP solver: since every basis yields a valid bound, the solver
+need not deliver an accurate optimal solution of each LP. We design a simplex
+under that requirement. It solves the bound problems of a node as one sequence
+on one basis and one factorization, restores dual feasibility by relocating
+nonbasic variables instead of running a phase~1, and returns the basis where it
+stops without verifying it; with the dual method its certified bound never
+decreases, so an LP stopped at its iteration limit still contracts.
+
+An incremental experimental comparison inside one interval solver separates the
+gain of a careful integration of a state-of-the-art LP solver (SoPlex) from that
+of the dedicated simplex. On relaxations of up to 30 rows, a pass of the new
+simplex takes 0.39--0.42 times the time of SoPlex used as a black box, and
+0.75--0.80 times that of its simplex engine called directly, with comparable
+contraction; the interval optimizer then takes 0.77--0.79 times the CPU time.
+We also characterize where the approach stops paying (relaxations with many
+more rows than variables) and evaluate a hybrid contractor that avoids that
+loss.
+
+We believe the work fits the scope of the journal, which has published much of
+the literature on interval branch and bound and on linear relaxations for
+global optimization on which it builds. The code, the data of every experiment
+and the scripts that produce the tables are publicly available; the
+standalone contractor and the source of the paper are at
+\url{https://github.com/rilianx/ibex-sc}.
+
+The manuscript is original, has not been published, and is not under
+consideration for publication elsewhere. All authors have approved its
+submission and declare no competing interests.
+
+% Suggested reviewers (optional): name, affiliation, e-mail, reason.
+
+\closing{Sincerely,}
+
+\end{letter}
+\end{document}
