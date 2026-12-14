@@ -50,8 +50,8 @@ namespace ibex {
  *  - the box is contracted after each LP, and the pass stops as soon as the
  *    relaxation is proved empty.
  *
- * Reference: I. Araya, Certificate-driven polytope-hull contraction for
- * interval branch and bound (submitted).
+ * Reference: I. Araya, E. Perez, V. Reyes, A self-certifying simplex for
+ * polytope-hull contraction in interval branch and bound (manuscript).
  */
 class CtcSC : public Ctc {
 public:
