@@ -32,13 +32,17 @@ What a pass does:
 - the ratio test is Harris with a relative band of 1e-3;
 - the pass stops as soon as the relaxation is proved empty.
 
-This is the configuration called *SC base* in the paper
+This is the configuration called *SC* (rung R4) in the paper
 *A self-certifying simplex for polytope-hull contraction in interval branch and bound*
-(I. Araya, E. Pérez, V. Reyes). The research code it was extracted from, and
+(I. Araya, E. Pérez, V. Reyes;
+[current version](https://github.com/rilianx/ibex-lib/raw/dfb-sc-paper/examples/dfb/paper/main.pdf)).
+The research code it was extracted from, and
 everything needed to reproduce the experiments of the paper, are in the
 branch [`dfb-sc-paper`](https://github.com/rilianx/ibex-lib/tree/dfb-sc-paper)
 of `rilianx/ibex-lib` (`examples/dfb`, `results/escalera_2026-11-06`), archived
-at Zenodo: <https://doi.org/10.5281/zenodo.24284785>.
+at Zenodo: <https://doi.org/10.5281/zenodo.24284785> (the archive holds the
+version of the paper before its revision, tag `sc-paper-v1`; code and data
+are the same; the revision adds only two analysis scripts).
 
 ## Files
 
@@ -165,8 +169,8 @@ Built against Ibex develop (commit 0a0f9796d), `sc_opt` gives the same tree as
 the in-place build (ex2_1_9: same cells, passes, LPs and pivots); `sc_solve`
 differs only by the bisector (see above).
 
-The comparison is with the binaries of `examples/dfb` in the repository of the paper, in their SC base
-configuration (rung R3 of `results/escalera_2026-11-06/escf.sh` there), with
+The comparison is with the binaries of `examples/dfb` in the repository of the paper, in their SC
+configuration (rung R4 of the paper, labeled `R3` in `results/escalera_2026-11-06/escf.sh` there), with
 60 s runs and seeds 1 and 2.
 
 | sample | identical trees | CPU time, plugin / research (quotient of sums) |
