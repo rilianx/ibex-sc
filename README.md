@@ -34,8 +34,8 @@ What a pass does:
 
 This is the configuration called *SC* (rung R4) in the paper
 *A self-certifying simplex for polytope-hull contraction in interval branch and bound*
-(I. Araya, E. Pérez, V. Reyes;
-[current version](https://github.com/rilianx/ibex-lib/raw/dfb-sc-paper/examples/dfb/paper/main.pdf)).
+(I. Araya, E. Pérez, V. Reyes), whose source and current PDF are in
+[`paper/`](paper) ([PDF](https://github.com/rilianx/ibex-sc/raw/main/paper/main.pdf)).
 The research code it was extracted from, and
 everything needed to reproduce the experiments of the paper, are in the
 branch [`dfb-sc-paper`](https://github.com/rilianx/ibex-lib/tree/dfb-sc-paper)
@@ -56,6 +56,7 @@ are the same; the revision adds only two analysis scripts).
 | `Makefile.inplace` | the same against an Ibex source tree built in place (`IBEX=<path>`) |
 | `casos/` | regression cases (multipliers that were not finite) |
 | `affine/`, `parse_args.h` | third-party code used only by the drivers |
+| `paper/` | the paper: source, current PDF and the data of its figure |
 
 The contractor uses only the Ibex core and the SoPlex headers. It has no
 global or static mutable state and reads no environment variables.
